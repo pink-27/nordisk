@@ -1,0 +1,12 @@
+# Components Directory
+
+This directory contains all React components organized by feature:
+
+- UI components (buttons, inputs, modals, etc.)
+- Layout components (header, sidebar, etc.)
+- Feature-specific components (upload, chat, dashboard, etc.)
+
+## Structure
+- `ui/` - Reusable UI components
+- `layout/` - Layout and navigation components
+- `features/` - Feature-specific components

@@ -1,0 +1,149 @@
+{
+  "name": "PCI DSS (Payment Card Industry Data Security Standard)",
+  "version": "4.0",
+  "description": "Payment Card Industry Data Security Standard for protecting cardholder data",
+  "categories": [
+    "Network Security",
+    "Cardholder Data Protection",
+    "Vulnerability Management",
+    "Access Control",
+    "Network Monitoring",
+    "Information Security Policy"
+  ],
+  "required_documents": [
+    "Network Security Policy",
+    "Cardholder Data Handling Procedures",
+    "Vulnerability Management Program",
+    "Access Control Policy",
+    "Network Monitoring Procedures",
+    "Information Security Policy",
+    "Incident Response Plan",
+    "Security Awareness Training Program",
+    "Vendor Management Policy",
+    "Risk Assessment Methodology"
+  ],
+  "scoring_weights": {
+    "Network Security": 0.2,
+    "Cardholder Data Protection": 0.25,
+    "Vulnerability Management": 0.15,
+    "Access Control": 0.2,
+    "Network Monitoring": 0.1,
+    "Information Security Policy": 0.1
+  },
+  "questions": [
+    {
+      "category": "Network Security",
+      "question": "Are firewalls and routers configured to restrict connections between untrusted networks and cardholder data environment?",
+      "expected_elements": ["firewall configuration", "network segmentation", "access rules", "documentation"],
+      "criticality": "critical"
+    },
+    {
+      "category": "Network Security",
+      "question": "Are vendor-supplied defaults for system passwords and security parameters changed?",
+      "expected_elements": ["default password changes", "security parameter configuration", "documentation", "verification"],
+      "criticality": "critical"
+    },
+    {
+      "category": "Network Security",
+      "question": "How is network segmentation implemented to isolate cardholder data environment?",
+      "expected_elements": ["network segmentation", "isolation controls", "traffic monitoring", "validation testing"],
+      "criticality": "high"
+    },
+    {
+      "category": "Cardholder Data Protection",
+      "question": "How is stored cardholder data protected?",
+      "expected_elements": ["encryption", "data masking", "access controls", "secure storage"],
+      "criticality": "critical"
+    },
+    {
+      "category": "Cardholder Data Protection",
+      "question": "Is cardholder data encrypted during transmission over open, public networks?",
+      "expected_elements": ["transmission encryption", "secure protocols", "key management", "certificate validation"],
+      "criticality": "critical"
+    },
+    {
+      "category": "Cardholder Data Protection",
+      "question": "How is sensitive authentication data protected?",
+      "expected_elements": ["authentication data protection", "secure storage", "encryption", "access controls"],
+      "criticality": "critical"
+    },
+    {
+      "category": "Cardholder Data Protection",
+      "question": "What data retention and disposal procedures are in place?",
+      "expected_elements": ["retention policy", "secure disposal", "data minimization", "documentation"],
+      "criticality": "high"
+    },
+    {
+      "category": "Vulnerability Management",
+      "question": "How does the organization maintain vulnerability management programs?",
+      "expected_elements": ["vulnerability scanning", "patch management", "security updates", "risk assessment"],
+      "criticality": "high"
+    },
+    {
+      "category": "Vulnerability Management",
+      "question": "Are anti-virus software and programs used and regularly updated?",
+      "expected_elements": ["anti-virus deployment", "regular updates", "monitoring", "incident response"],
+      "criticality": "high"
+    },
+    {
+      "category": "Vulnerability Management",
+      "question": "How are secure systems and applications developed and maintained?",
+      "expected_elements": ["secure development", "security testing", "change management", "vulnerability assessment"],
+      "criticality": "high"
+    },
+    {
+      "category": "Access Control",
+      "question": "How is access to cardholder data restricted by business need to know?",
+      "expected_elements": ["access controls", "need-to-know basis", "role-based access", "regular review"],
+      "criticality": "critical"
+    },
+    {
+      "category": "Access Control",
+      "question": "How are unique IDs assigned to each person with computer access?",
+      "expected_elements": ["unique user IDs", "identity management", "account provisioning", "deprovisioning"],
+      "criticality": "high"
+    },
+    {
+      "category": "Access Control",
+      "question": "What controls restrict physical access to cardholder data?",
+      "expected_elements": ["physical access controls", "monitoring", "visitor management", "media controls"],
+      "criticality": "high"
+    },
+    {
+      "category": "Network Monitoring",
+      "question": "How are access to network resources and cardholder data tracked and monitored?",
+      "expected_elements": ["access logging", "monitoring systems", "log review", "audit trails"],
+      "criticality": "high"
+    },
+    {
+      "category": "Network Monitoring",
+      "question": "What file integrity monitoring is implemented?",
+      "expected_elements": ["file integrity monitoring", "change detection", "alerting", "response procedures"],
+      "criticality": "medium"
+    },
+    {
+      "category": "Information Security Policy",
+      "question": "Does the organization maintain an information security policy?",
+      "expected_elements": ["security policy", "regular updates", "communication", "compliance monitoring"],
+      "criticality": "high"
+    },
+    {
+      "category": "Information Security Policy",
+      "question": "How does the organization implement security awareness programs?",
+      "expected_elements": ["awareness training", "regular updates", "role-specific training", "effectiveness measurement"],
+      "criticality": "medium"
+    },
+    {
+      "category": "Information Security Policy",
+      "question": "What incident response procedures are in place?",
+      "expected_elements": ["incident response plan", "response team", "communication procedures", "forensic procedures"],
+      "criticality": "high"
+    },
+    {
+      "category": "Information Security Policy",
+      "question": "How does the organization manage service providers that handle cardholder data?",
+      "expected_elements": ["vendor management", "due diligence", "contractual requirements", "monitoring"],
+      "criticality": "high"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "name": "GDPR (General Data Protection Regulation)",
+  "version": "2018",
+  "description": "EU General Data Protection Regulation compliance framework for personal data protection",
+  "categories": [
+    "Lawful Basis",
+    "Data Subject Rights",
+    "Data Protection by Design",
+    "Data Processing Records",
+    "Data Protection Impact Assessment",
+    "Data Breach Management",
+    "Data Protection Officer",
+    "International Transfers",
+    "Consent Management",
+    "Vendor Management"
+  ],
+  "required_documents": [
+    "Privacy Policy",
+    "Data Processing Register",
+    "Consent Management Procedures",
+    "Data Subject Rights Procedures",
+    "Data Breach Response Plan",
+    "Data Protection Impact Assessment Template",
+    "Data Retention Policy",
+    "International Transfer Agreements",
+    "Vendor Data Processing Agreements",
+    "Privacy Training Materials"
+  ],
+  "scoring_weights": {
+    "Lawful Basis": 0.15,
+    "Data Subject Rights": 0.15,
+    "Data Protection by Design": 0.1,
+    "Data Processing Records": 0.1,
+    "Data Protection Impact Assessment": 0.1,
+    "Data Breach Management": 0.1,
+    "Data Protection Officer": 0.05,
+    "International Transfers": 0.1,
+    "Consent Management": 0.1,
+    "Vendor Management": 0.05
+  },
+  "questions": [
+    {
+      "category": "Lawful Basis",
+      "question": "What lawful basis does the organization rely on for processing personal data?",
+      "expected_elements": ["lawful basis identification", "documentation", "communication", "review"],
+      "criticality": "critical"
+    },
+    {
+      "category": "Lawful Basis",
+      "question": "How does the organization ensure processing is necessary and proportionate?",
+      "expected_elements": ["necessity assessment", "proportionality review", "alternative analysis", "documentation"],
+      "criticality": "high"
+    },
+    {
+      "category": "Data Subject Rights",
+      "question": "How does the organization handle data subject access requests?",
+      "expected_elements": ["request procedures", "identity verification", "response timeframes", "fee structure"],
+      "criticality": "critical"
+    },
+    {
+      "category": "Data Subject Rights",
+      "question": "What procedures exist for data portability requests?",
+      "expected_elements": ["portability procedures", "data formats", "technical measures", "verification"],
+      "criticality": "high"
+    },
+    {
+      "category": "Data Subject Rights",
+      "question": "How does the organization handle requests for erasure (right to be forgotten)?",
+      "expected_elements": ["erasure procedures", "technical deletion", "third-party notification", "exceptions"],
+      "criticality": "high"
+    },
+    {
+      "category": "Data Protection by Design",
+      "question": "How are privacy considerations integrated into system design?",
+      "expected_elements": ["privacy by design", "default settings", "technical measures", "organizational measures"],
+      "criticality": "high"
+    },
+    {
+      "category": "Data Protection by Design",
+      "question": "What technical and organizational measures protect personal data?",
+      "expected_elements": ["encryption", "access controls", "pseudonymization", "organizational policies"],
+      "criticality": "high"
+    },
+    {
+      "category": "Data Processing Records",
+      "question": "Does the organization maintain records of processing activities?",
+      "expected_elements": ["processing register", "data categories", "purposes", "recipients", "retention"],
+      "criticality": "critical"
+    },
+    {
+      "category": "Data Processing Records",
+      "question": "How are processing records kept up to date?",
+      "expected_elements": ["update procedures", "regular review", "change management", "accuracy verification"],
+      "criticality": "medium"
+    },
+    {
+      "category": "Data Protection Impact Assessment",
+      "question": "When does the organization conduct Data Protection Impact Assessments?",
+      "expected_elements": ["DPIA triggers", "assessment methodology", "consultation requirements", "decision making"],
+      "criticality": "high"
+    },
+    {
+      "category": "Data Protection Impact Assessment",
+      "question": "How are high-risk processing activities identified and mitigated?",
+      "expected_elements": ["risk assessment", "mitigation measures", "monitoring", "review procedures"],
+      "criticality": "high"
+    },
+    {
+      "category": "Data Breach Management",
+      "question": "What procedures exist for detecting and reporting data breaches?",
+      "expected_elements": ["detection procedures", "notification requirements", "72-hour rule", "documentation"],
+      "criticality": "critical"
+    },
+    {
+      "category": "Data Breach Management",
+      "question": "How does the organization communicate breaches to data subjects?",
+      "expected_elements": ["communication procedures", "risk assessment", "clear language", "timing"],
+      "criticality": "high"
+    },
+    {
+      "category": "Data Protection Officer",
+      "question": "Has the organization appointed a Data Protection Officer where required?",
+      "expected_elements": ["DPO appointment", "independence", "expertise", "contact details"],
+      "criticality": "medium"
+    },
+    {
+      "category": "International Transfers",
+      "question": "How does the organization ensure adequate protection for international data transfers?",
+      "expected_elements": ["adequacy decisions", "appropriate safeguards", "binding corporate rules", "derogations"],
+      "criticality": "high"
+    },
+    {
+      "category": "International Transfers",
+      "question": "What safeguards are in place for transfers to third countries?",
+      "expected_elements": ["transfer mechanisms", "contractual clauses", "certification schemes", "monitoring"],
+      "criticality": "high"
+    },
+    {
+      "category": "Consent Management",
+      "question": "How does the organization obtain and manage valid consent?",
+      "expected_elements": ["consent requirements", "clear information", "withdrawal mechanisms", "records"],
+      "criticality": "high"
+    },
+    {
+      "category": "Consent Management",
+      "question": "What procedures exist for consent withdrawal?",
+      "expected_elements": ["withdrawal mechanisms", "ease of withdrawal", "processing cessation", "notification"],
+      "criticality": "high"
+    },
+    {
+      "category": "Vendor Management",
+      "question": "How does the organization ensure vendors comply with GDPR requirements?",
+      "expected_elements": ["vendor agreements", "due diligence", "monitoring", "audit rights"],
+      "criticality": "medium"
+    },
+    {
+      "category": "Vendor Management",
+      "question": "What controls exist over processor relationships?",
+      "expected_elements": ["processor agreements", "instructions", "security measures", "sub-processor management"],
+      "criticality": "medium"
+    }
+  ]
+}

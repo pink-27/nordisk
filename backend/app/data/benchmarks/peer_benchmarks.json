@@ -1,0 +1,143 @@
+{
+  "mid_market": {
+    "500-1000": {
+      "financial_services": [
+        {
+          "category": "Internal Controls",
+          "metric_name": "control_effectiveness_score",
+          "average_score": 83.0,
+          "top_quartile_score": 90.0,
+          "median_score": 84.0,
+          "bottom_quartile_score": 75.0,
+          "sample_size": 85
+        },
+        {
+          "category": "Internal Controls",
+          "metric_name": "documentation_completeness",
+          "average_score": 80.0,
+          "top_quartile_score": 88.0,
+          "median_score": 82.0,
+          "bottom_quartile_score": 72.0,
+          "sample_size": 85
+        },
+        {
+          "category": "Financial Reporting",
+          "metric_name": "accuracy_score",
+          "average_score": 86.0,
+          "top_quartile_score": 92.0,
+          "median_score": 87.0,
+          "bottom_quartile_score": 79.0,
+          "sample_size": 85
+        },
+        {
+          "category": "IT Controls",
+          "metric_name": "access_control_effectiveness",
+          "average_score": 81.0,
+          "top_quartile_score": 88.0,
+          "median_score": 82.0,
+          "bottom_quartile_score": 74.0,
+          "sample_size": 85
+        }
+      ],
+      "healthcare": [
+        {
+          "category": "Internal Controls",
+          "metric_name": "control_effectiveness_score",
+          "average_score": 80.0,
+          "top_quartile_score": 87.0,
+          "median_score": 81.0,
+          "bottom_quartile_score": 73.0,
+          "sample_size": 65
+        },
+        {
+          "category": "IT Controls",
+          "metric_name": "data_security_score",
+          "average_score": 85.0,
+          "top_quartile_score": 91.0,
+          "median_score": 86.0,
+          "bottom_quartile_score": 78.0,
+          "sample_size": 65
+        }
+      ]
+    },
+    "1000-5000": {
+      "financial_services": [
+        {
+          "category": "Internal Controls",
+          "metric_name": "control_effectiveness_score",
+          "average_score": 86.0,
+          "top_quartile_score": 93.0,
+          "median_score": 87.0,
+          "bottom_quartile_score": 78.0,
+          "sample_size": 120
+        },
+        {
+          "category": "Financial Reporting",
+          "metric_name": "accuracy_score",
+          "average_score": 89.0,
+          "top_quartile_score": 95.0,
+          "median_score": 90.0,
+          "bottom_quartile_score": 82.0,
+          "sample_size": 120
+        }
+      ]
+    }
+  },
+  "enterprise": {
+    "5000+": {
+      "financial_services": [
+        {
+          "category": "Internal Controls",
+          "metric_name": "control_effectiveness_score",
+          "average_score": 89.0,
+          "top_quartile_score": 96.0,
+          "median_score": 90.0,
+          "bottom_quartile_score": 81.0,
+          "sample_size": 45
+        },
+        {
+          "category": "Financial Reporting",
+          "metric_name": "accuracy_score",
+          "average_score": 92.0,
+          "top_quartile_score": 98.0,
+          "median_score": 93.0,
+          "bottom_quartile_score": 85.0,
+          "sample_size": 45
+        },
+        {
+          "category": "IT Controls",
+          "metric_name": "access_control_effectiveness",
+          "average_score": 88.0,
+          "top_quartile_score": 95.0,
+          "median_score": 89.0,
+          "bottom_quartile_score": 80.0,
+          "sample_size": 45
+        }
+      ]
+    }
+  },
+  "small_business": {
+    "50-500": {
+      "financial_services": [
+        {
+          "category": "Internal Controls",
+          "metric_name": "control_effectiveness_score",
+          "average_score": 76.0,
+          "top_quartile_score": 84.0,
+          "median_score": 77.0,
+          "bottom_quartile_score": 68.0,
+          "sample_size": 150
+        },
+        {
+          "category": "Financial Reporting",
+          "metric_name": "accuracy_score",
+          "average_score": 79.0,
+          "top_quartile_score": 87.0,
+          "median_score": 80.0,
+          "bottom_quartile_score": 71.0,
+          "sample_size": 150
+        }
+      ]
+    }
+  }
+}

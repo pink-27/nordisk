@@ -1,0 +1,14 @@
+# Services Directory
+
+This directory contains all service-related code:
+
+- API client and configuration
+- HTTP request handlers
+- External service integrations
+- Utility services
+
+## Files
+- `api.config.ts` - API configuration
+- `apiClient.ts` - HTTP client (to be created)
+- `auth.service.ts` - Authentication service (to be created)
+- `document.service.ts` - Document management service (to be created)

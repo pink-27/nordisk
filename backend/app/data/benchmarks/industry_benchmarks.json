@@ -1,0 +1,138 @@
+{
+  "financial_services": [
+    {
+      "category": "Internal Controls",
+      "metric_name": "control_effectiveness_score",
+      "average_value": 85.0,
+      "median_value": 87.0,
+      "percentile_25": 78.0,
+      "percentile_75": 92.0,
+      "percentile_90": 95.0,
+      "sample_size": 250
+    },
+    {
+      "category": "Internal Controls",
+      "metric_name": "documentation_completeness",
+      "average_value": 82.0,
+      "median_value": 84.0,
+      "percentile_25": 75.0,
+      "percentile_75": 90.0,
+      "percentile_90": 94.0,
+      "sample_size": 250
+    },
+    {
+      "category": "Internal Controls",
+      "metric_name": "testing_coverage",
+      "average_value": 78.0,
+      "median_value": 80.0,
+      "percentile_25": 70.0,
+      "percentile_75": 88.0,
+      "percentile_90": 92.0,
+      "sample_size": 250
+    },
+    {
+      "category": "Financial Reporting",
+      "metric_name": "accuracy_score",
+      "average_value": 88.0,
+      "median_value": 90.0,
+      "percentile_25": 82.0,
+      "percentile_75": 94.0,
+      "percentile_90": 97.0,
+      "sample_size": 250
+    },
+    {
+      "category": "Financial Reporting",
+      "metric_name": "timeliness_score",
+      "average_value": 85.0,
+      "median_value": 87.0,
+      "percentile_25": 78.0,
+      "percentile_75": 92.0,
+      "percentile_90": 95.0,
+      "sample_size": 250
+    },
+    {
+      "category": "IT Controls",
+      "metric_name": "access_control_effectiveness",
+      "average_value": 83.0,
+      "median_value": 85.0,
+      "percentile_25": 76.0,
+      "percentile_75": 91.0,
+      "percentile_90": 94.0,
+      "sample_size": 250
+    },
+    {
+      "category": "IT Controls",
+      "metric_name": "change_management_score",
+      "average_value": 80.0,
+      "median_value": 82.0,
+      "percentile_25": 73.0,
+      "percentile_75": 88.0,
+      "percentile_90": 92.0,
+      "sample_size": 250
+    },
+    {
+      "category": "Corporate Governance",
+      "metric_name": "board_oversight_score",
+      "average_value": 86.0,
+      "median_value": 88.0,
+      "percentile_25": 79.0,
+      "percentile_75": 93.0,
+      "percentile_90": 96.0,
+      "sample_size": 250
+    },
+    {
+      "category": "Audit and Oversight",
+      "metric_name": "internal_audit_effectiveness",
+      "average_value": 84.0,
+      "median_value": 86.0,
+      "percentile_25": 77.0,
+      "percentile_75": 91.0,
+      "percentile_90": 95.0,
+      "sample_size": 250
+    }
+  ],
+  "healthcare": [
+    {
+      "category": "Internal Controls",
+      "metric_name": "control_effectiveness_score",
+      "average_value": 82.0,
+      "median_value": 84.0,
+      "percentile_25": 75.0,
+      "percentile_75": 89.0,
+      "percentile_90": 93.0,
+      "sample_size": 180
+    },
+    {
+      "category": "IT Controls",
+      "metric_name": "data_security_score",
+      "average_value": 87.0,
+      "median_value": 89.0,
+      "percentile_25": 81.0,
+      "percentile_75": 94.0,
+      "percentile_90": 97.0,
+      "sample_size": 180
+    }
+  ],
+  "manufacturing": [
+    {
+      "category": "Internal Controls",
+      "metric_name": "control_effectiveness_score",
+      "average_value": 79.0,
+      "median_value": 81.0,
+      "percentile_25": 72.0,
+      "percentile_75": 87.0,
+      "percentile_90": 91.0,
+      "sample_size": 200
+    },
+    {
+      "category": "IT Controls",
+      "metric_name": "system_reliability_score",
+      "average_value": 81.0,
+      "median_value": 83.0,
+      "percentile_25": 74.0,
+      "percentile_75": 89.0,
+      "percentile_90": 93.0,
+      "sample_size": 200
+    }
+  ]
+}

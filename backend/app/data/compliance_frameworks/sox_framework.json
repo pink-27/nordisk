@@ -1,0 +1,121 @@
+{
+  "name": "SOX (Sarbanes-Oxley Act)",
+  "version": "1.0",
+  "description": "Sarbanes-Oxley Act compliance framework focusing on financial reporting controls and corporate governance",
+  "categories": [
+    "Internal Controls",
+    "Financial Reporting",
+    "IT Controls",
+    "Corporate Governance",
+    "Audit and Oversight"
+  ],
+  "required_documents": [
+    "Internal Control Policy",
+    "Financial Reporting Procedures",
+    "IT Security Policy",
+    "Code of Conduct",
+    "Audit Committee Charter",
+    "Risk Management Policy",
+    "Segregation of Duties Matrix",
+    "Change Management Procedures"
+  ],
+  "scoring_weights": {
+    "Internal Controls": 0.3,
+    "Financial Reporting": 0.25,
+    "IT Controls": 0.2,
+    "Corporate Governance": 0.15,
+    "Audit and Oversight": 0.1
+  },
+  "questions": [
+    {
+      "category": "Internal Controls",
+      "question": "What controls are in place to prevent unauthorized access to financial systems?",
+      "expected_elements": ["access controls", "segregation of duties", "approval workflows", "monitoring"],
+      "criticality": "high"
+    },
+    {
+      "category": "Internal Controls",
+      "question": "How does the organization ensure segregation of duties in financial processes?",
+      "expected_elements": ["role separation", "approval matrix", "dual authorization", "conflict identification"],
+      "criticality": "high"
+    },
+    {
+      "category": "Internal Controls",
+      "question": "What procedures exist for documenting and testing internal controls?",
+      "expected_elements": ["control documentation", "testing procedures", "deficiency tracking", "remediation"],
+      "criticality": "high"
+    },
+    {
+      "category": "Financial Reporting",
+      "question": "How does the organization ensure accuracy of financial statements?",
+      "expected_elements": ["review procedures", "reconciliation processes", "analytical reviews", "management certification"],
+      "criticality": "critical"
+    },
+    {
+      "category": "Financial Reporting",
+      "question": "What controls exist over period-end financial reporting processes?",
+      "expected_elements": ["closing procedures", "cut-off controls", "accrual reviews", "consolidation controls"],
+      "criticality": "high"
+    },
+    {
+      "category": "Financial Reporting",
+      "question": "How are material weaknesses in financial reporting identified and remediated?",
+      "expected_elements": ["deficiency assessment", "materiality evaluation", "remediation plans", "monitoring"],
+      "criticality": "critical"
+    },
+    {
+      "category": "IT Controls",
+      "question": "What IT general controls support financial reporting systems?",
+      "expected_elements": ["access controls", "change management", "backup procedures", "system monitoring"],
+      "criticality": "high"
+    },
+    {
+      "category": "IT Controls",
+      "question": "How does the organization manage changes to financial reporting systems?",
+      "expected_elements": ["change approval", "testing procedures", "deployment controls", "rollback procedures"],
+      "criticality": "high"
+    },
+    {
+      "category": "IT Controls",
+      "question": "What controls ensure data integrity in financial systems?",
+      "expected_elements": ["data validation", "interface controls", "reconciliation procedures", "error handling"],
+      "criticality": "high"
+    },
+    {
+      "category": "Corporate Governance",
+      "question": "How does the board of directors oversee financial reporting?",
+      "expected_elements": ["board oversight", "audit committee", "management reporting", "independent review"],
+      "criticality": "high"
+    },
+    {
+      "category": "Corporate Governance",
+      "question": "What policies govern ethical conduct and conflicts of interest?",
+      "expected_elements": ["code of conduct", "conflict policies", "whistleblower procedures", "training programs"],
+      "criticality": "medium"
+    },
+    {
+      "category": "Corporate Governance",
+      "question": "How are related party transactions identified and disclosed?",
+      "expected_elements": ["identification procedures", "approval processes", "disclosure requirements", "monitoring"],
+      "criticality": "medium"
+    },
+    {
+      "category": "Audit and Oversight",
+      "question": "What is the role of internal audit in SOX compliance?",
+      "expected_elements": ["internal audit function", "testing procedures", "reporting structure", "independence"],
+      "criticality": "medium"
+    },
+    {
+      "category": "Audit and Oversight",
+      "question": "How does management assess and report on internal control effectiveness?",
+      "expected_elements": ["assessment procedures", "testing methodology", "deficiency evaluation", "certification process"],
+      "criticality": "high"
+    },
+    {
+      "category": "Audit and Oversight",
+      "question": "What procedures exist for external auditor oversight and communication?",
+      "expected_elements": ["auditor selection", "communication protocols", "management letter responses", "audit committee interaction"],
+      "criticality": "medium"
+    }
+  ]
+}

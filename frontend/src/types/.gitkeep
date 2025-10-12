@@ -1,0 +1,13 @@
+# Types Directory
+
+This directory contains all TypeScript type definitions:
+
+- Interface definitions
+- Type aliases
+- Enum definitions
+- API response types
+
+## Files
+- `index.ts` - Main type definitions
+- `api.types.ts` - API-specific types (to be created)
+- `component.types.ts` - Component prop types (to be created)

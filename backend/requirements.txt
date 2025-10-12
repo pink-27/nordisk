@@ -1,0 +1,39 @@
+# FastAPI and core web framework
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+python-multipart>=0.0.6
+
+# Data validation and serialization
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Environment and Configuration
+python-dotenv>=1.0.0
+
+# Development and Testing
+pytest>=7.0.0
+httpx>=0.25.0
+
+# Database and ORM
+sqlalchemy>=2.0.0
+alembic>=1.13.0
+
+# AI/ML and Vector Database
+google-cloud-aiplatform>=1.38.0
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+
+# Caching and Task Queue
+redis>=5.0.0
+celery>=5.3.0
+
+# Document Processing
+PyPDF2>=3.0.0
+python-docx>=1.1.0
+openpyxl>=3.1.0
+python-magic>=0.4.27
+reportlab>=4.0.0
+
+# Authentication and Security (will be added in task 20)
+# passlib[bcrypt]>=1.7.0
+# python-jose[cryptography]>=3.3.0

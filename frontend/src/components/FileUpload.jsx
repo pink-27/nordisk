@@ -1,6 +1,6 @@
 // src/components/FileUpload.jsx
 
-import React, { useState, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { Upload, File, X, FileText, Image, FileSpreadsheet, AlertCircle, CheckCircle } from 'lucide-react';
 
 const FileUpload = ({ onUploadSuccess, apiBaseUrl }) => {
@@ -22,6 +22,16 @@ const FileUpload = ({ onUploadSuccess, apiBaseUrl }) => {
     'image/gif': { icon: Image, label: 'GIF', color: 'text-purple-500' },
   };
 
+  const validateFile = useCallback((file) => {
+    if (!supportedTypes[file.type]) {
+      return { valid: false, error: 'Unsupported file type' };
+    }
+    if (file.size > 50 * 1024 * 1024) { // 50MB limit
+      return { valid: false, error: 'File too large (max 50MB)' };
+    }
+    return { valid: true };
+  }, [supportedTypes]);
+
   const formatFileSize = (bytes) => {
     if (bytes === 0) return '0 Bytes';
     const k = 1024;
@@ -30,21 +40,13 @@ const FileUpload = ({ onUploadSuccess, apiBaseUrl }) => {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
   };
 
-  const validateFile = (file) => {
-    if (!supportedTypes[file.type]) {
-      return { valid: false, error: 'Unsupported file type' };
-    }
-    if (file.size > 50 * 1024 * 1024) { // 50MB limit
-      return { valid: false, error: 'File too large (max 50MB)' };
-    }
-    return { valid: true };
-  };
+
 
   const handleFiles = useCallback((fileList) => {
     const newFiles = Array.from(fileList).map(file => {
       const validation = validateFile(file);
       return {
-        id: Math.random().toString(36).substr(2, 9),
+        id: Math.random().toString(36).substring(2, 11),
         file,
         name: file.name,
         size: file.size,
@@ -54,7 +56,7 @@ const FileUpload = ({ onUploadSuccess, apiBaseUrl }) => {
     });
 
     setFiles(prev => [...prev, ...newFiles]);
-  }, []);
+  }, [validateFile]);
 
   const handleDrag = useCallback((e) => {
     e.preventDefault();
@@ -70,7 +72,7 @@ const FileUpload = ({ onUploadSuccess, apiBaseUrl }) => {
     e.preventDefault();
     e.stopPropagation();
     setDragActive(false);
-    
+
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       handleFiles(e.dataTransfer.files);
     }
@@ -85,7 +87,7 @@ const FileUpload = ({ onUploadSuccess, apiBaseUrl }) => {
   const removeFile = (id) => {
     setFiles(prev => prev.filter(f => f.id !== id));
   };
-  
+
   const handleCreateChat = async () => {
     const validFiles = files.filter(f => f.valid);
     if (validFiles.length === 0) return;
@@ -104,16 +106,16 @@ const FileUpload = ({ onUploadSuccess, apiBaseUrl }) => {
         method: 'POST',
         body: formData,
       });
-      
+
       if (!response.ok) {
         const errorData = await response.json();
         throw new Error(errorData.error || `Server error: ${response.status}`);
       }
-      
+
       const data = await response.json();
-      
+
       // Call the success handler passed from App.jsx to switch views
-      onUploadSuccess(data); 
+      onUploadSuccess(data);
 
     } catch (err) {
       console.error('Error creating chat:', err);
@@ -126,22 +128,25 @@ const FileUpload = ({ onUploadSuccess, apiBaseUrl }) => {
   const validFiles = files.filter(f => f.valid);
   const invalidFiles = files.filter(f => !f.valid);
 
-  // The entire JSX from your original component remains the same.
-  // I've added a small section to display any upload errors.
   return (
-    <div className="max-w-4xl mx-auto p-6">
-       {/* ... (keep your existing JSX for the header and upload area) */}
-       <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Create New Chat</h1>
-        <p className="text-gray-600">Upload your documents to start a conversation with AI</p>
+    <div className="max-w-4xl mx-auto p-6 space-y-8">
+      {/* Header */}
+      <div className="text-center space-y-4">
+        <h1 className="text-3xl md:text-4xl font-semibold text-gray-900">
+          Create New Chat
+        </h1>
+        <p className="text-gray-600 max-w-2xl mx-auto">
+          Upload your documents to start an intelligent conversation with AI. 
+          Supported formats include PDFs, Word documents, spreadsheets, and images.
+        </p>
       </div>
 
       {/* Upload Area */}
       <div
-        className={`relative border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
+        className={`relative p-12 text-center transition-all duration-300 rounded-xl border-2 border-dashed ${
           dragActive 
             ? 'border-blue-400 bg-blue-50' 
-            : 'border-gray-300 hover:border-gray-400'
+            : 'border-gray-300 bg-gray-50 hover:border-gray-400 hover:bg-gray-100'
         }`}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
@@ -155,47 +160,69 @@ const FileUpload = ({ onUploadSuccess, apiBaseUrl }) => {
           accept=".pdf,.txt,.docx,.xlsx,.xls,.csv,.jpg,.jpeg,.png,.gif"
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
         />
-        
-        <Upload className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-        <h3 className="text-lg font-medium text-gray-900 mb-2">
+
+        <Upload className={`mx-auto h-12 w-12 mb-4 ${dragActive ? 'text-blue-500' : 'text-gray-400'}`} />
+        <h3 className="text-xl font-medium text-gray-900 mb-2">
           Drop files here or click to browse
         </h3>
-        <p className="text-sm text-gray-500">
-          Support for PDF, DOCX, TXT, CSV, XLSX, and image files up to 50MB each
+        <p className="text-sm text-gray-500 mb-4">
+          PDF, DOCX, TXT, CSV, XLSX, Images (max 50MB each)
         </p>
+        <div className="flex flex-wrap justify-center gap-2 text-xs text-gray-400">
+          {Object.entries(supportedTypes).map(([type, info]) => (
+            <span key={type} className="px-2 py-1 bg-white rounded-md border">
+              {info.label}
+            </span>
+          ))}
+        </div>
       </div>
 
       {/* File List */}
       {files.length > 0 && (
-        <div className="mt-8">
-          <h3 className="text-lg font-medium text-gray-900 mb-4">
-            Uploaded Files ({files.length})
-          </h3>
-          
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-lg font-medium text-gray-900">
+              Uploaded Files ({files.length})
+            </h3>
+            <button
+              onClick={() => setFiles([])}
+              className="text-sm text-gray-500 hover:text-gray-700 transition-colors"
+            >
+              Clear all
+            </button>
+          </div>
+
           <div className="space-y-3">
             {files.map((fileItem) => {
               const typeInfo = supportedTypes[fileItem.type] || { icon: File, label: 'Unknown', color: 'text-gray-500' };
               const IconComponent = typeInfo.icon;
-              
+
               return (
                 <div
                   key={fileItem.id}
-                  className={`flex items-center justify-between p-4 border rounded-lg ${
-                    fileItem.valid ? 'border-gray-200 bg-white' : 'border-red-200 bg-red-50'
+                  className={`flex items-center justify-between p-4 rounded-lg border transition-all duration-200 ${
+                    fileItem.valid 
+                      ? 'bg-white border-gray-200 hover:border-gray-300' 
+                      : 'bg-red-50 border-red-200'
                   }`}
                 >
                   <div className="flex items-center space-x-3">
-                    <IconComponent className={`h-8 w-8 ${typeInfo.color}`} />
+                    <IconComponent
+                      className={`h-8 w-8 ${fileItem.valid ? typeInfo.color : 'text-red-500'}`}
+                    />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-gray-900 truncate">
+                      <p className={`font-medium truncate ${fileItem.valid ? 'text-gray-900' : 'text-red-900'}`}>
                         {fileItem.name}
                       </p>
-                      <div className="flex items-center space-x-2">
-                        <p className="text-sm text-gray-500">
+                      <div className="flex items-center space-x-3 mt-1">
+                        <p className={`text-sm ${fileItem.valid ? 'text-gray-500' : 'text-red-700'}`}>
                           {formatFileSize(fileItem.size)}
                         </p>
                         {fileItem.valid ? (
-                          <CheckCircle className="h-4 w-4 text-green-500" />
+                          <div className="flex items-center space-x-1">
+                            <CheckCircle className="h-4 w-4 text-green-500" />
+                            <span className="text-xs text-green-600">Valid</span>
+                          </div>
                         ) : (
                           <div className="flex items-center space-x-1">
                             <AlertCircle className="h-4 w-4 text-red-500" />
@@ -205,12 +232,12 @@ const FileUpload = ({ onUploadSuccess, apiBaseUrl }) => {
                       </div>
                     </div>
                   </div>
-                  
+
                   <button
                     onClick={() => removeFile(fileItem.id)}
-                    className="ml-4 p-1 hover:bg-gray-100 rounded-full transition-colors"
+                    className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-md transition-colors"
                   >
-                    <X className="h-4 w-4 text-gray-500" />
+                    <X className="h-4 w-4" />
                   </button>
                 </div>
               );
@@ -221,55 +248,53 @@ const FileUpload = ({ onUploadSuccess, apiBaseUrl }) => {
 
       {/* Action Buttons */}
       {files.length > 0 && (
-        <div className="mt-8">
+        <div className="space-y-4">
           {error && (
-            <div className="my-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg text-center" role="alert">
-              <p><strong>Upload Failed:</strong> {error}</p>
+            <div className="p-4 bg-red-50 border border-red-200 rounded-lg" role="alert">
+              <div className="flex items-center space-x-2">
+                <AlertCircle className="h-5 w-5 text-red-500" />
+                <p className="text-sm text-red-800">
+                  <span className="font-medium">Upload failed:</span> {error}
+                </p>
+              </div>
             </div>
           )}
-          <div className="flex justify-between items-center">
-            <div className="text-sm text-gray-600">
-              {validFiles.length} valid files ready
-              {invalidFiles.length > 0 && (
-                <span className="text-red-600 ml-2">
-                  ({invalidFiles.length} invalid)
-                </span>
+          
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div className="flex items-center space-x-4">
+              <div className="text-sm text-gray-600">
+                {validFiles.length} valid file{validFiles.length !== 1 ? 's' : ''} ready
+                {invalidFiles.length > 0 && (
+                  <span className="text-red-600 ml-2">
+                    ({invalidFiles.length} invalid)
+                  </span>
+                )}
+              </div>
+            </div>
+            
+            <button
+              onClick={handleCreateChat}
+              disabled={validFiles.length === 0 || uploading}
+              className={`px-6 py-2.5 rounded-lg font-medium transition-all duration-200 ${
+                validFiles.length === 0 || uploading
+                  ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                  : 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
+              }`}
+            >
+              {uploading ? (
+                <div className="flex items-center space-x-2">
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  <span>Creating chat...</span>
+                </div>
+              ) : (
+                'Create Chat'
               )}
-            </div>
-            <div className="flex space-x-3">
-              <button
-                onClick={() => setFiles([])}
-                className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
-              >
-                Clear All
-              </button>
-              <button
-                onClick={handleCreateChat}
-                disabled={validFiles.length === 0 || uploading}
-                className="px-6 py-2 text-sm font-medium text-white bg-blue-600 border border-transparent rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
-              >
-                {uploading ? 'Creating Chat...' : 'Create Chat'}
-              </button>
-            </div>
+            </button>
           </div>
         </div>
       )}
 
-       {/* Supported Formats */}
-       <div className="mt-8 p-4 bg-gray-50 rounded-lg">
-        <h4 className="text-sm font-medium text-gray-900 mb-2">Supported Formats</h4>
-        <div className="flex flex-wrap gap-2">
-          {Object.entries(supportedTypes).map(([type, info]) => (
-            <span
-              key={type}
-              className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-white text-gray-700 border border-gray-200"
-            >
-              <info.icon className={`w-3 h-3 mr-1 ${info.color}`} />
-              {info.label}
-            </span>
-          ))}
-        </div>
-      </div>
+
     </div>
   );
 };

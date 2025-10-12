@@ -1,0 +1,11 @@
+Test Document v3
+    
+    This is a test document to verify that the upload flow correctly processes embeddings.
+    
+    Key Information:
+    - Document version: 3
+    - Test type: Embedding verification
+    - Expected behavior: Automatic embedding processing
+    
+    This document should be processed and stored in both the main database and vector database.
+    
